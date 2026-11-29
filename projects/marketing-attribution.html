@@ -15,7 +15,7 @@
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
   </script>
-  <link rel="stylesheet" href="../style.css?v=20261128a">
+  <link rel="stylesheet" href="../style.css?v=20261129a">
   <link rel="stylesheet" href="../consent.css?v=20261118f">
   <link rel="stylesheet" href="case-study.css?v=20261119e">
   <!-- Search and sharing metadata -->
@@ -132,7 +132,7 @@
   <main>
     <header class="project-header">
       <div class="hero-shell"><div class="hero-grid"><div class="hero-copy">
-        <a class="back-link" href="../index.html#explorations">Back to explorations</a>
+        <a class="back-link" href="../index.html#projects">Back to projects</a>
         <h1>Exploring Marketing Attribution <span>with Adobe CJA Demo Data</span></h1>
         <p class="hero-note">An exploratory analysis using Python and SQL to compare exported attribution results.</p>
         <div class="hero-links">
@@ -146,7 +146,7 @@
       <details class="chapter" id="overview" open>
         <summary><span class="chapter-number">01</span><span class="chapter-title">The question and the exports</span><span class="chapter-plus" aria-hidden="true"></span></summary>
         <div class="chapter-content">
-          <p>A customer may encounter several marketing channels before placing an order. Attribution determines how a report shares credit between those interactions. I wanted to explore how the credit reported for each channel changes when the model or lookback window changes.</p>
+          <p>A customer may encounter several marketing channels before placing an order. Attribution determines how a report shares credit between those interactions. This exploration examines how the credit reported for each channel changes when the model or lookback window changes.</p>
           <p>The project uses Adobe Customer Journey Analytics demo exports for May 1–31, 2026. The main report contains 16 channels and six attributed-order measures: last-touch, linear, and algorithmic results, each with a 14-day and a 30-day lookback. Adobe had already calculated these allocations. The exported rows are channel summaries, rather than complete customer journeys.</p>
           <h2>Why include additional exports?</h2>
           <p>The attribution report answers the main comparison question. Three supporting reports add other views of the same channels: acquisition and closure measures for a descriptive correlation, reported revenue for revenue-per-order comparisons, and conversion environments for the distribution of attributed orders across Website, Mobile App, Mobile Web, Point of Sale, and Call Center.</p>
@@ -157,12 +157,12 @@
       <details class="chapter" id="method">
         <summary><span class="chapter-number">02</span><span class="chapter-title">What Python and SQL contributed</span><span class="chapter-plus" aria-hidden="true"></span></summary>
         <div class="chapter-content">
-          <p>In Python, I used pandas to remove export metadata from the channel rows, standardise the fields, check channel names and missing values, and join the four inputs. The resulting master table contains 16 channels and 26 fields. I calculated relative differences between exported model results, environment shares, reported revenue per attributed order, and descriptive correlations. Matplotlib produced the saved charts.</p>
+          <p>Python and pandas were used to remove export metadata from the channel rows, standardise the fields, check channel names and missing values, and join the four inputs. The resulting master table contains 16 channels and 26 fields. Python calculated relative differences between exported model results, environment shares, reported revenue per attributed order, and descriptive correlations. Matplotlib produced the saved charts.</p>
           <p>Each relative difference uses last-touch as its baseline within the same window: subtract last-touch credit from the alternative allocation, divide by last-touch credit, and multiply by 100. Keeping the window consistent makes the comparison explicit.</p>
           <p>SQLite queried the prepared tables to rank credit changes, place the exported Lifecycle Index in numerical bands, join environment shares, and compare revenue with a median supplied by Python. SQL used the differences already calculated in Python. Neither tool rebuilt Adobe’s models.</p>
           <p>The website’s figures and downloadable comparisons are generated from the analysis outputs. Source checks reconcile the allocations and environment counts, and the repository provides a command to rerun the complete workflow.</p>
           <h2>Implementation and AI assistance</h2>
-          <p>I defined the questions, supplied the exports, ran proposed code in VS Code, and reviewed outputs through an iterative process. Claude Sonnet supported the initial implementation; ChatGPT supported subsequent review and revision. The code and checks make that workflow inspectable.</p>
+          <p>The implementation used an iterative workflow in VS Code, with code and outputs reviewed against the supplied exports. Claude Sonnet supported the initial implementation; ChatGPT supported subsequent review and revision. The code and checks make that workflow inspectable.</p>
         </div>
       </details>
 
@@ -182,7 +182,7 @@
     </section>
     <section class="project-footer-cta"><div class="footer-cta-inner">
       <a class="cta-button" href="https://lida-gheidary.github.io/Program-Project/" target="_blank" rel="noopener noreferrer">Read the full exploration</a>
-      <a class="cta-link" href="../index.html#explorations">Back to explorations</a>
+      <a class="cta-link" href="../index.html#projects">Back to projects</a>
     </div></section>
   </main>
   <footer class="site-footer"><p>© 2025–2026 Lida Gheidary</p><p>Built with HTML, CSS &amp; GitHub Pages</p><p class="footer-privacy"><a href="../privacy-policy.html">Privacy &amp; cookies</a><button type="button" data-cookie-settings hidden>Cookie settings</button></p>
