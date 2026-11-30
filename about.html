@@ -20,8 +20,8 @@
 
   <link rel="stylesheet" href="style.css?v=20261119d">
   <link rel="stylesheet" href="consent.css?v=20261118f">
-  <link rel="stylesheet" href="about.css?v=20261119c">
-  <script src="about.js?v=20261118d" defer></script>
+  <link rel="stylesheet" href="about.css?v=20261129d">
+  <script src="about.js?v=20261128c" defer></script>
   <!-- Search and sharing metadata -->
   <meta name="description" content="Learn about Lida Gheidary's background in customer research, digital marketing and analytics, with education, certificates and technical skills.">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -33,12 +33,12 @@
   <meta property="og:title" content="About | Lida Gheidary">
   <meta property="og:description" content="Learn about Lida Gheidary's background in customer research, digital marketing and analytics, with education, certificates and technical skills.">
   <meta property="og:url" content="https://lida-gheidary.github.io/Portfolio/about.html">
-  <meta property="og:image" content="https://lida-gheidary.github.io/Portfolio/img/LidaPortrait.jpeg">
+  <meta property="og:image" content="https://lida-gheidary.github.io/Portfolio/img/LidaPortrait.png">
   <meta property="og:image:alt" content="Portrait of Lida Gheidary">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="About | Lida Gheidary">
   <meta name="twitter:description" content="Learn about Lida Gheidary's background in customer research, digital marketing and analytics, with education, certificates and technical skills.">
-  <meta name="twitter:image" content="https://lida-gheidary.github.io/Portfolio/img/LidaPortrait.jpeg">
+  <meta name="twitter:image" content="https://lida-gheidary.github.io/Portfolio/img/LidaPortrait.png">
   <meta name="twitter:image:alt" content="Portrait of Lida Gheidary">
   <script type="application/ld+json">
   {
@@ -49,7 +49,7 @@
         "@id": "https://lida-gheidary.github.io/Portfolio/#person",
         "name": "Lida Gheidary",
         "url": "https://lida-gheidary.github.io/Portfolio/about.html",
-        "image": "https://lida-gheidary.github.io/Portfolio/img/LidaPortrait.jpeg",
+        "image": "https://lida-gheidary.github.io/Portfolio/img/LidaPortrait.png",
         "sameAs": [
           "https://www.linkedin.com/in/lida-gheidary/",
           "https://github.com/Lida-Gheidary"
@@ -87,7 +87,7 @@
         },
         "primaryImageOfPage": {
           "@type": "ImageObject",
-          "url": "https://lida-gheidary.github.io/Portfolio/img/LidaPortrait.jpeg"
+          "url": "https://lida-gheidary.github.io/Portfolio/img/LidaPortrait.png"
         },
         "mainEntity": {
           "@id": "https://lida-gheidary.github.io/Portfolio/#person"
@@ -189,67 +189,59 @@
 
       <section class="about-introduction" aria-labelledby="about-title">
         <h1 class="section-title" id="about-title">About</h1>
-        <div class="about-grid">
-          <div class="about-copy">
-            <p class="intro-greeting">Hi, I’m Lida.</p>
-
-            <p class="intro-statement">
-              Welcome to my portfolio, where I share the hands-on projects I’ve been building across digital analytics, web, and content. These projects reflect the practical application of my recent training through the Digital Analytics programme at Medieinstitutet in Stockholm.
-            </p>
-
-            <div class="intro-block">
-              <h2>My Background</h2>
-
-              <p>
-                My background spans more than a decade across B2B and B2C customer research, market-entry consulting and marketing transformation.
-              </p>
-
-              <p>
-                I began with customer behaviour, advertising effectiveness and brand questions, expanding this expertise into consulting for international companies. I later led work across brand development, positioning and content, alongside social media, SEO and paid search. Collaboration with agencies and technical teams has been a consistent part of my work, connecting research and strategy with execution.
-              </p>
-            </div>
-
-            <div class="intro-block">
-              <h2>Where I’d Like to Contribute</h2>
-
-                <p>I’m open to opportunities across three connected areas:</p>
-
-  <ul>
-    <li>
-      <strong>Broader marketing</strong>
-      roles with a strong digital and technical component,
-      offering opportunities to connect campaigns, customer insights and marketing systems.
-    </li>
-    <li>
-      <strong>Digital analytics</strong>
-      roles combining measurement and analysis with experimentation and optimisation, 
-      including opportunities that connect analytics with performance marketing.
-    </li>
-    <li>
-      <strong>Technical customer advisory</strong>
-       and MarTech implementation roles that connect business needs with practical technology solutions.
-    </li>
-  </ul>
-</div>
-
-            <div class="intro-block">
-              <h2>Recent Education</h2>
-
-              <p>
-                I am completing the Digital Analytics programme at Medieinstitutet and am currently in my final internship. I have also completed the Data Analysis and Customer Experience programme at IHM Business School.
-              </p>
-            </div>
-
-            <a href="https://www.linkedin.com/in/lida-gheidary/" class="about-link" target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-          </div>
-          <div class="about-portrait">
-            <!-- Put your photo in the ROOT img/ folder, not projects/img/.
-                 Replace src with img/YOUR-FILENAME and use its actual dimensions. -->
-            <img src="img/LidaPortrait.jpeg" alt="Portrait of Lida Gheidary" width="800" height="1000" decoding="async">
-          </div>
+        <div class="about-card-controls" role="group" aria-label="Choose the front About card" hidden>
+          <button type="button" data-about-target="about-intro" aria-pressed="true">Introduction</button>
+          <button type="button" data-about-target="about-background" aria-pressed="false">Background</button>
+          <button type="button" data-about-target="about-contribution" aria-pressed="false">Contribute</button>
         </div>
+        <div class="about-desk" role="group" aria-label="About Lida: select a card to bring it to the front">
+          <article class="about-card about-screen" id="about-intro" data-about-card data-position="front" aria-labelledby="intro-greeting">
+            <div class="about-screen-content">
+              <div class="about-portrait">
+                <img src="img/LidaPortrait.png" alt="Portrait of Lida Gheidary" width="884" height="744" decoding="async">
+              </div>
+              <div class="about-copy">
+                <div class="about-copy-heading">
+                  <h2 class="intro-greeting" id="intro-greeting"><button class="about-card-select" type="button" aria-pressed="true">Hi, I’m Lida.</button></h2>
+                  <a href="https://www.linkedin.com/in/lida-gheidary/" class="about-link" target="_blank" rel="noopener noreferrer" aria-label="Lida Gheidary on LinkedIn" title="LinkedIn">
+                    <img src="img/LinkedIn.png" alt="" width="750" height="535" decoding="async">
+                  </a>
+                </div>
+                <div class="about-card-text">
+                  <p class="intro-statement">Welcome to my portfolio, where I share the hands-on projects I’ve been building across digital analytics, web, and content. These projects reflect the practical application of my recent training through the Digital Analytics programme at Medieinstitutet in Stockholm.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="about-card about-notebook" id="about-background" data-about-card data-position="left" aria-labelledby="background-title">
+            <span class="notebook-pages" aria-hidden="true"></span>
+            <span class="notebook-cover" aria-hidden="true"></span>
+            <div class="about-object-content">
+              <h2 id="background-title"><button class="about-card-select" type="button" aria-pressed="false">My Background</button></h2>
+              <div class="about-card-text">
+                <p>My background spans more than a decade across B2B and B2C customer research, market-entry consulting and marketing transformation.</p>
+                <p>I began with customer behaviour, advertising effectiveness and brand questions, expanding this expertise into consulting for international companies. I later led work across brand development, positioning and content, alongside social media, SEO and paid search. Collaboration with agencies and technical teams has been a consistent part of my work, connecting research and strategy with execution.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="about-card about-note" id="about-contribution" data-about-card data-position="right" aria-labelledby="contribution-title">
+            <span class="note-clip" aria-hidden="true"></span>
+            <div class="about-object-content">
+              <h2 id="contribution-title"><button class="about-card-select" type="button" aria-pressed="false">Where I’d Like to Contribute</button></h2>
+              <div class="about-card-text">
+                <p>I’m open to opportunities across three connected areas:</p>
+                <ul>
+                  <li><strong>Broader marketing</strong> roles with a strong digital and technical component, offering opportunities to connect campaigns, customer insights and marketing systems.</li>
+                  <li><strong>Digital analytics</strong> roles combining measurement and analysis with experimentation and optimisation, including opportunities that connect analytics with performance marketing.</li>
+                  <li><strong>Technical customer advisory</strong> and MarTech implementation roles that connect business needs with practical technology solutions.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="about-card-status" data-about-card-status role="status" aria-live="polite"></p>
       </section>
 
       <!-- =================================================

@@ -96,11 +96,106 @@
   if (portrait) {
     const hideMissingPortrait = () => {
       portrait.parentElement.hidden = true;
-      portrait.closest('.about-grid').classList.add('no-portrait');
+      portrait.closest('.about-screen-content')?.classList.add('no-portrait');
     };
     portrait.addEventListener('error', hideMissingPortrait);
     if (portrait.complete && !portrait.naturalWidth) hideMissingPortrait();
   }
+})();
+
+/* Selecting a side card exchanges its position with the current front card. */
+(() => {
+  const desk = document.querySelector('.about-desk');
+  if (!desk) return;
+  const cards = [...desk.querySelectorAll('[data-about-card]')];
+  if (cards.length !== 3) return;
+  const status = document.querySelector('[data-about-card-status]');
+  const controls = [...document.querySelectorAll('[data-about-target]')];
+
+  function updateHeight() {
+    const front = cards.find(card => card.dataset.position === 'front');
+    const height = Math.ceil(front.offsetHeight);
+    if (height > 0 && desk.style.getPropertyValue('--active-card-height') !== `${height}px`) {
+      desk.style.setProperty('--active-card-height', `${height}px`);
+    }
+  }
+
+  function updateControls() {
+    cards.forEach(card => {
+      const isFront = card.dataset.position === 'front';
+      card.querySelector('.about-card-select').setAttribute('aria-pressed', String(isFront));
+      // The front card can be scrolled by keyboard; covered links cannot take focus.
+      card.querySelector('.about-card-text').tabIndex = isFront ? 0 : -1;
+      card.querySelectorAll('a').forEach(link => {
+        if (isFront) link.removeAttribute('tabindex');
+        else link.setAttribute('tabindex', '-1');
+      });
+    });
+    controls.forEach(control => {
+      const card = cards.find(item => item.id === control.dataset.aboutTarget);
+      control.setAttribute('aria-pressed', String(card?.dataset.position === 'front'));
+    });
+  }
+
+  function bringForward(card, announce = true) {
+    if (card.dataset.position === 'front') return;
+    const previous = cards.find(item => item.dataset.position === 'front');
+    previous.dataset.position = card.dataset.position;
+    card.dataset.position = 'front';
+    updateControls();
+    updateHeight();
+    if (announce && status) {
+      status.textContent = `${card.querySelector('h2').textContent.trim()} is now in front.`;
+    }
+  }
+
+  cards.forEach(card => {
+    card.addEventListener('click', event => {
+      if (event.defaultPrevented) return;
+      // Reading or selecting text in a card should not rearrange the deck.
+      if (window.getSelection?.()?.isCollapsed === false) return;
+      if (window.matchMedia?.('(hover: none)')?.matches) {
+        cards.forEach(item => item.classList.toggle('is-touched', item === card));
+      }
+      if (card.dataset.position === 'front') return;
+      if (event.target.closest('a')) event.preventDefault();
+      bringForward(card);
+    });
+  });
+
+  controls.forEach(control => {
+    const card = cards.find(item => item.id === control.dataset.aboutTarget);
+    if (!card) return;
+    control.addEventListener('click', () => {
+      if (window.matchMedia?.('(hover: none)')?.matches) {
+        cards.forEach(item => item.classList.toggle('is-touched', item === card));
+      }
+      bringForward(card);
+    });
+  });
+
+  function openLinkedCard() {
+    let id;
+    try { id = decodeURIComponent(window.location.hash.slice(1)); }
+    catch { return; }
+    const card = cards.find(item => item.id === id);
+    if (card) bringForward(card, false);
+  }
+  updateControls();
+  desk.classList.add('is-interactive');
+  const controlGroup = document.querySelector('.about-card-controls');
+  if (controlGroup) controlGroup.hidden = false;
+  window.addEventListener('hashchange', openLinkedCard);
+  openLinkedCard();
+  updateHeight();
+  // Mobile cards grow with their copy, avoiding nested scrolling or clipped text.
+  if (window.ResizeObserver) {
+    const observer = new window.ResizeObserver(updateHeight);
+    cards.forEach(card => observer.observe(card));
+  } else {
+    window.addEventListener('resize', updateHeight);
+  }
+  document.fonts?.ready.then(updateHeight);
 })();
 
 /* Course screenshots appear only after their image files load successfully. */
